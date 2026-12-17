@@ -124,3 +124,14 @@
 - 配套字典（同一來源、同一字集）：`yindbdhwethdb/seal-tsao-dict`，
   Release 提供 `seal_tsao_dict` mdx/mdd。
 - 網址：https://yindbdhwethdb.github.io/tsao/
+
+## 九、預設皆收 + 開關與現代化載入（2026-12-18）
+
+- 頁首開關（role=switch）：預設只顯示兩字型皆收 **9,552** 字；
+  開啟顯示全部聯集 19,234 字（分節計數同步更新，`?all=1` 分享開啟狀態）。
+- 載入改為不遮罩阻擋：head 內高優先級 fetch 兩字型，頁面先以淡色兜底呈現，
+  頂部進度條＋左下進度膠囊顯示 MB／百分比／預估秒數，各字型到達即揭示該側；
+  Cache Storage（版本以字型內容雜湊）讓回訪即時載入。
+- 深色模式（color-scheme／oklch）、黏性分節標題、focus-visible、
+  prefers-reduced-motion、forced-colors；無 JS 時顯示全部字。
+- 依 Chrome Modern Web Guidance 原則（其 CLI 因執行風險檢查未在本機運行）。
