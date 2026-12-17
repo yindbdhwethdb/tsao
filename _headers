@@ -1,0 +1,9 @@
+# Cloudflare Pages mirror only (GitHub Pages ignores this file).
+# Fonts are cached for a year: if a font file is ever replaced,
+# rename it (and update index.html/build.py) instead of overwriting it.
+/chongxi_seal.otf
+  Cache-Control: public, max-age=31536000, immutable
+  Access-Control-Allow-Origin: *
+/caoshu.woff2
+  Cache-Control: public, max-age=31536000, immutable
+  Access-Control-Allow-Origin: *

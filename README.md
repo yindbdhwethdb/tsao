@@ -63,6 +63,8 @@ https://sujmao.github.io/tsao/），在其頁面與資料基礎上加入篆體�
 https://yindbdhwethdb.github.io/tsao/
 ```
 
+Cloudflare 鏡像（字體一年快取，重訪更快）：https://tsao-30c.pages.dev/
+
 原草書單字型版：https://sujmao.github.io/tsao/
 
 ## 配套字典
