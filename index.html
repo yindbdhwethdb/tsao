@@ -118,9 +118,9 @@ h1{margin:0;font-size:34px;letter-spacing:.22em;font-weight:500;text-wrap:balanc
 .sub{margin:10px auto 0;max-width:760px;font-size:14px;color:var(--muted);
   padding:0 8px;text-wrap:pretty}
 .legend{margin:8px auto 0;font-size:14px;color:var(--muted)}
-.legend .seal{font-family:"chongxi-seal",serif;font-size:20px;color:var(--ink);
+.legend .seal{font-family:"chongxi-seal",serif;font-size:26px;color:var(--ink);
   font-size-adjust:from-font}
-.legend .tsao{font-family:"caoshu",serif;font-size:20px;color:var(--ink);
+.legend .tsao{font-family:"caoshu",serif;font-size:26px;color:var(--ink);
   font-size-adjust:from-font}
 .readme{margin:14px auto 0}
 .readme a{color:var(--accent);font-size:14px;text-decoration:none;
@@ -155,13 +155,13 @@ h2{position:sticky;top:0;z-index:10;margin:16px 0 8px;padding:7px 12px;
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   border-bottom:1px solid var(--line)}
 h2 .l{color:var(--faint);font-weight:500;font-size:14px;letter-spacing:.06em}
-.grid{display:flex;flex-wrap:wrap;margin:0 -4px;--cols:11}
-@media (max-width:1100px){.grid{--cols:9}}
-@media (max-width:950px){.grid{--cols:8}}
-@media (max-width:820px){.grid{--cols:7}}
-@media (max-width:700px){.grid{--cols:6}}
-@media (max-width:600px){.grid{--cols:5}}
-@media (max-width:470px){.grid{--cols:4}}
+.grid{display:flex;flex-wrap:wrap;margin:0 -4px;--cols:8}
+@media (max-width:1100px){.grid{--cols:7}}
+@media (max-width:950px){.grid{--cols:6}}
+@media (max-width:820px){.grid{--cols:5}}
+@media (max-width:700px){.grid{--cols:4}}
+@media (max-width:600px){.grid{--cols:4}}
+@media (max-width:470px){.grid{--cols:3}}
 /* fixed fraction of the row: last-line cards keep normal width, never stretch */
 .cell{flex:0 0 calc(100%/var(--cols))}
 /* hidden=until-found cells must collapse fully (no blank slots) yet stay
@@ -171,12 +171,12 @@ h2 .l{color:var(--faint);font-weight:500;font-size:14px;letter-spacing:.06em}
   border:1px solid var(--line);border-radius:8px;
   padding:7px 2px 5px;text-align:center}
 .pair{display:flex;align-items:center;justify-content:center;gap:2px}
-.cell .g{display:grid;place-items:center;width:44px;height:1.25em;
-  font-size:38px;line-height:1.25;color:var(--ink);transition:opacity .45s ease;
+.cell .g{display:grid;place-items:center;width:64px;height:1.25em;
+  font-size:56px;line-height:1.25;color:var(--ink);transition:opacity .45s ease;
   font-size-adjust:from-font}
 .cell .g.seal{font-family:"chongxi-seal",serif}
 .cell .g.tsao{font-family:"caoshu",serif}
-.cell .g.miss{color:var(--miss);font-family:"Songti TC","PMingLiU",serif;font-size:22px}
+.cell .g.miss{color:var(--miss);font-family:"Songti TC","PMingLiU",serif;font-size:30px}
 /* while a font downloads its glyphs show faintly in fallback, then reveal */
 html:not(.seal-ready) .g.seal,html:not(.seal-ready) .legend .seal{opacity:.25}
 html:not(.tsao-ready) .g.tsao,html:not(.tsao-ready) .legend .tsao{opacity:.25}
@@ -234,7 +234,7 @@ html:not(.tsao-ready) .g.tsao,html:not(.tsao-ready) .legend .tsao{opacity:.25}
   .grid{margin:0 -3px}
   .cell[hidden="until-found"]{flex:0 0 0;max-width:0}
   .inner{height:calc(100% - 6px);margin:3px;padding:5px 1px 4px;border-radius:6px}
-  .cell .g{width:36px;font-size:30px}
+  .cell .g{width:52px;font-size:44px}
   .cell .g.miss{font-size:18px}
   .cell .c{font-size:10px}
   #pager{right:10px;bottom:10px;gap:5px}
