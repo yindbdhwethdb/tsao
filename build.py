@@ -214,8 +214,15 @@ h2{position:sticky;top:0;z-index:10;margin:16px 0 8px;padding:7px 12px;
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   border-bottom:1px solid var(--line)}
 h2 .l{color:var(--faint);font-weight:500;font-size:14px;letter-spacing:.06em}
-.grid{display:flex;flex-wrap:wrap;margin:0 -4px}
-.cell{flex:1 1 104px;max-width:148px}
+.grid{display:flex;flex-wrap:wrap;margin:0 -4px;--cols:11}
+@media (max-width:1100px){.grid{--cols:9}}
+@media (max-width:950px){.grid{--cols:8}}
+@media (max-width:820px){.grid{--cols:7}}
+@media (max-width:700px){.grid{--cols:6}}
+@media (max-width:600px){.grid{--cols:5}}
+@media (max-width:470px){.grid{--cols:4}}
+/* fixed fraction of the row: last-line cards keep normal width, never stretch */
+.cell{flex:0 0 calc(100%/var(--cols))}
 /* hidden=until-found cells must collapse fully (no blank slots) yet stay
    findable: zero flex basis, visual styling on the inner wrapper */
 .cell[hidden="until-found"]{flex:0 0 0;max-width:0}
@@ -284,7 +291,6 @@ html:not(.tsao-ready) .g.tsao,html:not(.tsao-ready) .legend .tsao{opacity:.25}
   main{padding:0 8px 60px}
   h2{font-size:15px;padding:6px 10px;margin:12px 0 6px}
   .grid{margin:0 -3px}
-  .cell{flex-basis:86px;max-width:124px}
   .cell[hidden="until-found"]{flex:0 0 0;max-width:0}
   .inner{height:calc(100% - 6px);margin:3px;padding:5px 1px 4px;border-radius:6px}
   .cell .g{width:36px;font-size:30px}
@@ -508,7 +514,7 @@ html = f"""<!doctype html>
 @font-face{{font-family:"chongxi-seal";src:url("chongxi_seal.otf") format("opentype");font-display:swap}}
 @font-face{{font-family:"caoshu";src:url("caoshu.woff2") format("woff2");font-display:swap}}
 .cell.only,section[data-both="0"]{{display:block!important}}
-.cell.only{{flex:1 1 104px!important;max-width:148px!important}}
+.cell.only{{flex:0 0 calc(100%/var(--cols))!important}}
 .g,.legend .seal,.legend .tsao{{opacity:1!important}}
 #show-all-label,#fontpill,#fontbar{{display:none!important}}
 </style></noscript>
