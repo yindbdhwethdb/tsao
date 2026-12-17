@@ -113,8 +113,8 @@ def cell_html(ch, code):
     both_font = ch in seal and ch in tsao
     cls = "cell both" if both_font else "cell only"
     hidden = "" if both_font else ' hidden="until-found"'
-    return (f'<div class="{cls}"{hidden} title="{esc(title)}">'
-            f'<span class="pair">{seal_html}{tsao_html}</span>{code_html}</div>')
+    return (f'<div class="{cls}"{hidden} title="{esc(title)}"><div class="inner">'
+            f'<span class="pair">{seal_html}{tsao_html}</span>{code_html}</div></div>')
 
 
 sections_html = []
@@ -214,8 +214,13 @@ h2{position:sticky;top:0;z-index:10;margin:16px 0 8px;padding:7px 12px;
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   border-bottom:1px solid var(--line)}
 h2 .l{color:var(--faint);font-weight:500;font-size:14px;letter-spacing:.06em}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
-.cell{background:var(--surface);border:1px solid var(--line);border-radius:8px;
+.grid{display:flex;flex-wrap:wrap;margin:0 -4px}
+.cell{flex:1 1 104px;max-width:148px}
+/* hidden=until-found cells must collapse fully (no blank slots) yet stay
+   findable: zero flex basis, visual styling on the inner wrapper */
+.cell[hidden="until-found"]{flex:0 0 0;max-width:0}
+.inner{height:calc(100% - 8px);margin:4px;background:var(--surface);
+  border:1px solid var(--line);border-radius:8px;
   padding:7px 2px 5px;text-align:center}
 .pair{display:flex;align-items:center;justify-content:center;gap:2px}
 .cell .g{display:grid;place-items:center;width:44px;height:1.25em;
@@ -278,8 +283,10 @@ html:not(.tsao-ready) .g.tsao,html:not(.tsao-ready) .legend .tsao{opacity:.25}
   #show-all-label .count{display:block;text-align:left;margin-left:0}
   main{padding:0 8px 60px}
   h2{font-size:15px;padding:6px 10px;margin:12px 0 6px}
-  .grid{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}
-  .cell{padding:5px 1px 4px;border-radius:6px}
+  .grid{margin:0 -3px}
+  .cell{flex-basis:86px;max-width:124px}
+  .cell[hidden="until-found"]{flex:0 0 0;max-width:0}
+  .inner{height:calc(100% - 6px);margin:3px;padding:5px 1px 4px;border-radius:6px}
   .cell .g{width:36px;font-size:30px}
   .cell .g.miss{font-size:18px}
   .cell .c{font-size:10px}
@@ -501,6 +508,7 @@ html = f"""<!doctype html>
 @font-face{{font-family:"chongxi-seal";src:url("chongxi_seal.otf") format("opentype");font-display:swap}}
 @font-face{{font-family:"caoshu";src:url("caoshu.woff2") format("woff2");font-display:swap}}
 .cell.only,section[data-both="0"]{{display:block!important}}
+.cell.only{{flex:1 1 104px!important;max-width:148px!important}}
 .g,.legend .seal,.legend .tsao{{opacity:1!important}}
 #show-all-label,#fontpill,#fontbar{{display:none!important}}
 </style></noscript>
