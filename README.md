@@ -1,75 +1,106 @@
-# tsao — 草書字型全漢字部落格
+# 篆 · 草 — 篆書／草書字型全漢字成對展示
 
-以「草書」字型依**倉頡碼的字母順序**，把字型收錄的全部漢字平鋪於一頁的極簡靜態部落格。釋出於 GitHub Pages。
+左**篆**、右**草**：把兩個字型的全部漢字（聯集）依**倉頡碼字母順序**平鋪於一頁，
+每字成對展示篆體與草書字形。釋出於 GitHub Pages。
+
+本專案 fork 自 [sujmao/tsao](https://github.com/sujmao/tsao)（草書單字型版，
+https://sujmao.github.io/tsao/），在其頁面與資料基礎上加入篆體字型成對展示。
 
 ## 這是什麼
 
-- 字型：**草書**（草书.ttf），由字體吧（百度貼吧）網友 **mikhailcai** 製作，模仿**孫過庭**狂草書風，約 17,000 餘字，作者已**放棄版權**、可免費商用。
+- 左（篆）：**崇羲篆體**（Chong Xi Small Seal，`chongxi_seal.otf`），王心怡書寫，
+  謝清俊、莊德明、季旭昇參與製作，中央研究院小學堂發布，小篆字形以《說文解字》為依據。
+  授權 **CC BY-ND 3.0 TW 及其後版本**；本專案按原樣提供字型檔，
+  **未轉檔、未子集化、未作任何修改**。來源：https://xiaoxue.iis.sinica.edu.tw/chongxi/
+- 右（草）：**草書**（草书.ttf／caoshu.woff2），由字體吧（百度貼吧）網友 **mikhailcai**
+  製作，模仿**孫過庭**狂草書風，作者已**放棄版權**、可免費商用（來源整理見下）。
 - 碼錶：**倉頡五代單字碼表**（cangjie5.dict.yaml，GPL），作為排序依據。
-- 展示方式：單一靜態 HTML。全部漢字依倉頡碼字母順序平鋪成列表（每字以草書呈現，下方以字母標註其倉頡碼）；無自訂搜尋，直接使用瀏覽器內建 Ctrl+F。
-- 載入體驗：頁面開啟即顯示**全螢幕遮罩 + 真實下載進度**——用 `fetch()` 下載字型（約 2.25 MB）並計算進度，完成後以 CSS Font Loading API 掛上草書字型、淡出遮罩。全程僅一段極簡 JS；無 JS 時以系統襯線兜底。`content-visibility` 跳過屏外渲染、支援行動版。
+- 字集：兩字型漢字**聯集 19,234 字**（兩者皆收 9,552 字；
+  僅篆體收 2,051 字；僅草書收 7,631 字）。
+  某字型未收該字時，該側顯示「—」，不以系統字型冒充。
+- 展示方式：單一靜態 HTML，每字左篆右草成對呈現，下方以字母標註倉頡碼；
+  無自訂搜尋，直接使用瀏覽器內建 Ctrl+F。
+- 載入體驗：頁面開啟即顯示**全螢幕遮罩 + 真實下載進度**——用 `fetch()` 並行下載
+  兩字型（篆體原檔約 20.8 MB + 草書 woff2 約 2.2 MB，
+  合計約 23.1 MB）並計算進度，完成後以 CSS Font Loading API
+  掛上兩字型、淡出遮罩。篆體因 CC BY-ND 不得改作，故不轉 woff2、不子集化，
+  首次載入較重，之後由瀏覽器快取。無 JS 時以系統襯線兜底；
+  `content-visibility` 跳過屏外渲染、支援行動版。
 
-## 覆蓋率
+## 覆蓋率（漢字）
 
-| 項目 | 數量 |
-|------|------|
-| 字型收錄漢字（含擴展/相容） | **17183** |
-| 其中可對應碼錶單字 | 17175 |
-| 字型有、碼錶無碼（補遺） | 8 |
-| 碼錶單字總數 | 75,208 |
-| 覆蓋率 | **22.84%** |
+| 項目 | 篆 · 崇羲篆體 | 草 · 草書 | 合併（聯集） |
+|------|------|------|------|
+| 字型收錄漢字（含擴展/相容） | **11,603** | **17,183** | **19,234** |
+| 其中可對應碼錶單字 | 11,603 | 17,175 | 19,226 |
+| 字型有、碼錶無碼（補遺） | 0 | 8 | 8 |
+| 碼錶單字總數 | 75,208 | 75,208 | 75,208 |
+| 碼錶覆蓋率 | **15.43%** | **22.84%** | **25.56%** |
 
 ### 常用字表覆蓋率
 
-| 常用字表 | 覆蓋 | 比例 |
-|----------|------|------|
-| 臺灣常用字（甲表 4808） | 4798 / 4808 | **99.79%** |
-| 臺灣次常用字（乙表 6334） | 6114 / 6334 | **96.53%** |
-| 香港常用字字形表（4762 條，含異體 4825 字） | 4802 / 4825 | **99.52%** |
+| 常用字表 | 篆 · 崇羲篆體 | 草 · 草書 | 合併（聯集） |
+|----------|------|------|------|
+| 臺灣常用字（甲表 4808） | 4,808 / 4,808（100.00%） | 4,798 / 4,808（99.79%） | 4,808 / 4,808（100.00%） |
+| 臺灣次常用字（乙表 6334） | 3,440 / 6,334（54.31%） | 6,114 / 6,334（96.53%） | 6,139 / 6,334（96.92%） |
+| 香港常用字字形表（4762 條，含異體 4825 字） | 4,746 / 4,825（98.36%） | 4,802 / 4,825（99.52%） | 4,808 / 4,825（99.65%） |
 
-未覆蓋字已輸出至 `missing_tw_common.txt`、`missing_tw_less_common.txt`、`missing_hk_common.txt`。
+未覆蓋字已輸出至 `missing_*.txt`（草書）、`missing_seal_*.txt`（篆體）、
+`missing_union_*.txt`（聯集）；聯集字表與每字收錄旗標見 `union_chars.txt`。
 
 ## 線上預覽
 
 開啟 `index.html` 即可，或透過 GitHub Pages 檢視：
 
 ```
-https://sujmao.github.io/tsao/
+https://yindbdhwethdb.github.io/tsao/
 ```
+
+原草書單字型版：https://sujmao.github.io/tsao/
+
+## 配套字典
+
+同一字集、同一左篆右草成對展示的 MDict 字典（單字查閱）：
+https://github.com/yindbdhwethdb/seal-tsao-dict （Release 下載 mdx/mdd）。
 
 ## 檔案
 
-- `index.html` —— 部落格本體（內嵌樣式與字型）
-- `caoshu.woff2` —— 由草书.ttf 轉出的網頁字型
-- `草书.ttf` —— 原始字型
+- `index.html` —— 頁面本體（內嵌樣式與載入腳本）
+- `chongxi_seal.otf` —— 崇羲篆體原檔（未修改，CC BY-ND 3.0 TW 或其後版本）
+- `caoshu.woff2` —— 由草书.ttf 轉出的網頁字型（上游）
+- `草书.ttf` —— 草書原始字型
 - `cangjie5.dict.yaml` —— 倉頡五代碼錶（排序依據）
+- `union_chars.txt` —— 聯集字表（字、倉頡碼、篆/草收錄旗標）
+- `covered_chars.txt` —— 草書已覆蓋字＋碼（上游）
 - `variant-WordCharacter.json` / `hk_common_raw.txt` —— 臺港常用字表原始資料
 - `coverage.py` / `build.py` / `analyze.py` —— 分析與產生腳本
 
 ## 字型來源
 
-**原版（繁體中文，僅支援繁體，需切換輸入法）相關 URL 整理**
+### 篆 · 崇羲篆體
 
-### 證明資訊來源（作者 mikhailcai、模仿孫過庭、免費放棄版權）
-- https://pptland.com/font/info/545  
-  （最直接描述：「字體吧（百度貼吧）網友mikhailcai製作的一款模仿孫過庭的狂草字體…17000多個字…作者已放棄版權」並標註「草書.zip (4.50MB)」）
+- 中央研究院小學堂：https://xiaoxue.iis.sinica.edu.tw/chongxi/
+- 作者：王心怡書寫，謝清俊、莊德明、季旭昇參與製作；中央研究院發布。
+- 授權：CC 姓名標示-禁止改作 3.0 台灣及其後版本
+  （CC BY-ND 3.0 TW or later）https://creativecommons.org/licenses/by-nd/3.0/tw/
+- 本專案提供的 `chongxi_seal.otf` 與發布原件完全一致，未作任何修改。
 
-- https://www.maoken.com/freefonts/10811.html  
-  （詳細說明原版繁體、作者 mikhailcai、孫過庭來源、免費商用聲明）
+### 草 · 草書（原版繁體中文，僅支援繁體，需切換輸入法）
 
-- https://font.jz52.com/freefont/994.html  
-  （確認貼吧 mikhailcai 製作、免費無版權，附雲端下載）
+**證明資訊來源（作者 mikhailcai、模仿孫過庭、免費放棄版權）**
 
-- https://www.maoken.com/all-fonts  
-  （列表中標註 mikhailcai 的「草书」，明確繁體支援 ★★★★★）
+- https://pptland.com/font/info/545
+- https://www.maoken.com/freefonts/10811.html
+- https://font.jz52.com/freefont/994.html
+- https://www.maoken.com/all-fonts
+- https://www.100font.com/thread-427.htm
 
-- https://www.100font.com/thread-427.htm  
-  （簡述貼吧 mikhailcai 製作、免費無版權）
+**原版下載頁面（繁體版，非衍生版）**
 
-### 原版下載頁面（繁體版，非衍生版）
-- https://pptland.com/font/info/545 （直接提供「草書.zip」下載）
-- https://www.maoken.com/freefonts/10811.html （原版下載入口，作者 mikhailcai）
-- https://font.jz52.com/freefont/994.html （附百度網盤 + 天翼雲盤下載，提取碼：c1id / 29lm）
-- https://font.nuanque.com/fanti/1630.html （原版繁體草書下載）
+- https://pptland.com/font/info/545
+- https://www.maoken.com/freefonts/10811.html
+- https://font.jz52.com/freefont/994.html
+- https://font.nuanque.com/fanti/1630.html
 
-這些連結均指向**原版繁體「草書」**（非简入繁出衍生版），檔案多為 4.5MB 左右的 .zip，安裝後字體名稱顯示為「草書」。
+這些連結均指向**原版繁體「草書」**（非简入繁出衍生版），檔案多為 4.5MB 左右的 .zip，
+安裝後字體名稱顯示為「草書」。

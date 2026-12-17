@@ -105,3 +105,22 @@
 - 碼錶：倉頡五代單字碼表 `cangjie5.dict.yaml`（GPL）
 - 臺灣字表：教育部《國字標準字體表》甲／乙表 → [gitqwerty777/Chinese-Characters-Standards](https://github.com/gitqwerty777/Chinese-Characters-Standards)
 - 香港字表：教育局《常用字字形表》 → [leonsilicon/list-of-graphemes-of-commonly-used-chinese-characters](https://github.com/leonsilicon/list-of-graphemes-of-commonly-used-chinese-characters)
+
+## 八、Fork 成對版（篆 · 草，2026-12-17）
+
+> 本節為 fork `yindbdhwethdb/tsao` 新增；以上為上游 sujmao/tsao 原始記錄。
+
+- 左篆（崇羲篆體 `chongxi_seal.otf`，王心怡等，中央研究院小學堂，
+  CC BY-ND 3.0 TW 或其後版本，**原檔未修改**：未轉 woff2、未子集化）、
+  右草（mikhailcai 草書），每字成對展示；未收側顯示「—」。
+- 字集 = 兩字型漢字聯集 **19,234**（篆 11,603；草 17,183；皆收 9,552；
+  僅篆 2,051；僅草 7,631），依倉頡碼排序，補遺 8 字。
+- 覆蓋率：碼表 篆 15.43%／草 22.84%／聯集 25.56%；
+  臺灣甲表 100.00%／99.79%／100.00%；乙表 54.31%／96.53%／96.92%；
+  香港常用字 98.36%／99.52%／99.65%（詳見 README 與 `coverage_stats.json`）。
+- `build.py`／`coverage.py`／`analyze.py` 已改為雙字型版；
+  新增 `union_chars.txt`、`missing_seal_*.txt`、`missing_union_*.txt`。
+- 載入遮罩並行下載兩字型（合計約 23.1 MB）並顯示真實進度。
+- 配套字典（同一來源、同一字集）：`yindbdhwethdb/seal-tsao-dict`，
+  Release 提供 `seal_tsao_dict` mdx/mdd。
+- 網址：https://yindbdhwethdb.github.io/tsao/
