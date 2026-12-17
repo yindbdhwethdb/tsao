@@ -111,3 +111,39 @@ https://github.com/yindbdhwethdb/seal-tsao-dict （Release 下載 mdx/mdd）。
 
 這些連結均指向**原版繁體「草書」**（非简入繁出衍生版），檔案多為 4.5MB 左右的 .zip，
 安裝後字體名稱顯示為「草書」。
+
+## 更新紀錄
+
+- **2026-12-17** —— 建立本專案：fork 上游草書單字型版，加入崇羲篆體，
+  左篆右草成對展示兩字型漢字聯集 19,234 字（皆收 9,552、
+  僅篆 2,051、僅草 7,631），更新覆蓋統計；
+  配套 MDict 字典另建 repo 發布。
+- **2026-12-18** —— 頁首新增開關（Show all characters）：預設只顯示兩字型
+  皆收的 9,552 字，開啟後顯示全部 19,234 字，分節計數同步
+  更新，狀態可分享（`?all=1`）。字型載入現代化：不遮罩阻擋、`<head>` 內
+  高優先級 fetch、進度條／進度膠囊（MB／百分比／預估秒數）、逐字型揭示、
+  Cache Storage 回訪即時載入、深色模式、黏性分節標題、
+  `prefers-reduced-motion`／`forced-colors` 支援。
+- **2026-12-18** —— 依 Modern Web Guidance 審計再修：原生
+  `<input type="checkbox" switch>` 開關、`font-size-adjust: from-font`、
+  單字型字改 `hidden="until-found"`（開關關閉時 Ctrl+F 仍可找到，
+  命中自動開啟開關）、首分節不用 `content-visibility`、切換分批
+  `scheduler.yield()` 不阻塞輸入。
+- **2026-12-18** —— 每字母區塊末行卡片不再拉寬填滿：卡片固定為行寬的
+  固定比例（桌面 11 欄，窄螢幕依寬度減欄），末行與正常行同寬、靠左排列。
+
+## 使用的 Google skill：Modern Web Guidance
+
+本站 2026-12-18 的現代化升級使用 Chrome for Developers 的
+**Modern Web Guidance** agent skill（Google／Chrome 官方）：
+
+- 文件：https://developer.chrome.com/docs/modern-web-guidance
+- 原始碼：https://github.com/GoogleChrome/modern-web-guidance
+- 用法：`npx -y modern-web-guidance@latest search "<use case>"` 搜尋指南，
+  `npx -y modern-web-guidance@latest retrieve "<guide-id>"` 取得指南全文；
+  本站執行時以 `DISABLE_TELEMETRY=1` 關閉遙測，
+  skill 版本 `2026_12_03-43a3eefc`。
+- 本站檢索並落實的指南：`visually-stable-font-fallbacks`、
+  `optimize-preload-priority`、`switch`、`defer-rendering-heavy-content`、
+  `dark-mode`、`progress`、`spinner`、`search-hidden-content`、
+  `performance`。
