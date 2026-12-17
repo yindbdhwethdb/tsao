@@ -110,8 +110,10 @@ def cell_html(ch, code):
     avail = f"篆{'✓' if ch in seal else '未收'} · 草{'✓' if ch in tsao else '未收'}"
     title = f"{ch} U+{ord(ch):04X}" + (f" · {code}" if code else "") + f" · {avail}"
     code_html = f'<span class="c">{esc(code)}</span>' if code else '<span class="c">&nbsp;</span>'
-    cls = "cell both" if (ch in seal and ch in tsao) else "cell only"
-    return (f'<div class="{cls}" title="{esc(title)}">'
+    both_font = ch in seal and ch in tsao
+    cls = "cell both" if both_font else "cell only"
+    hidden = "" if both_font else ' hidden="until-found"'
+    return (f'<div class="{cls}"{hidden} title="{esc(title)}">'
             f'<span class="pair">{seal_html}{tsao_html}</span>{code_html}</div>')
 
 
@@ -175,31 +177,36 @@ h1{margin:0;font-size:34px;letter-spacing:.22em;font-weight:500;text-wrap:balanc
 .sub{margin:10px auto 0;max-width:760px;font-size:14px;color:var(--muted);
   padding:0 8px;text-wrap:pretty}
 .legend{margin:8px auto 0;font-size:14px;color:var(--muted)}
-.legend .seal{font-family:"chongxi-seal",serif;font-size:20px;color:var(--ink)}
-.legend .tsao{font-family:"caoshu",serif;font-size:20px;color:var(--ink)}
+.legend .seal{font-family:"chongxi-seal",serif;font-size:20px;color:var(--ink);
+  font-size-adjust:from-font}
+.legend .tsao{font-family:"caoshu",serif;font-size:20px;color:var(--ink);
+  font-size-adjust:from-font}
 .readme{margin:14px auto 0}
 .readme a{color:var(--accent);font-size:14px;text-decoration:none;
   border-bottom:1px solid var(--accent-soft)}
 .readme a:hover{border-bottom-color:var(--accent)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-/* show-all switch */
+/* show-all switch: native <input type=checkbox switch> (Safari) + role=switch
+   fallback semantics elsewhere, styled consistently (Modern Web Guidance) */
 .controls{margin:18px auto 2px;display:flex;justify-content:center}
-#show-all{display:inline-flex;align-items:center;gap:12px;cursor:pointer;
-  font:inherit;font-size:15px;color:var(--ink);background:var(--surface);
+#show-all-label{display:inline-flex;align-items:center;gap:12px;cursor:pointer;
+  font-size:15px;color:var(--ink);background:var(--surface);
   border:1px solid var(--line);border-radius:999px;padding:9px 18px 9px 10px;
   box-shadow:var(--shadow);transition:border-color .2s,background .2s}
-#show-all:hover{border-color:var(--accent)}
-#show-all .track{flex:none;width:52px;height:30px;border-radius:999px;
-  background:var(--track);position:relative;transition:background .25s}
-#show-all .thumb{position:absolute;top:3px;left:3px;width:24px;height:24px;
+#show-all-label:hover{border-color:var(--accent)}
+#show-all{appearance:none;-webkit-appearance:none;flex:none;margin:0;cursor:pointer;
+  width:52px;height:30px;border-radius:999px;background:var(--track);
+  accent-color:var(--accent);position:relative;transition:background .25s}
+#show-all::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;
   border-radius:50%;background:var(--surface);box-shadow:0 1px 4px oklch(0% 0 0/.25);
   transition:transform .25s cubic-bezier(.4,1.6,.4,1)}
-#show-all[aria-checked="true"] .track{background:var(--accent)}
-#show-all[aria-checked="true"] .thumb{transform:translateX(22px)}
-#show-all .count{color:var(--muted);font-size:13px;white-space:nowrap;margin-left:10px}
+#show-all:checked{background:var(--accent)}
+#show-all:checked::after{transform:translateX(22px)}
+#show-all:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+#show-all-label .count{color:var(--muted);font-size:13px;white-space:nowrap;margin-left:10px}
 main{max-width:1240px;margin:0 auto;padding:0 14px 70px}
-section{content-visibility:auto;contain-intrinsic-size:auto 800px}
-body:not(.show-all) .cell.only{display:none}
+main section:not(:first-of-type){content-visibility:auto;
+  contain-intrinsic-size:auto 800px}
 body:not(.show-all) section[data-both="0"]{display:none}
 h2{position:sticky;top:0;z-index:10;margin:16px 0 8px;padding:7px 12px;
   font-size:17px;font-weight:500;letter-spacing:.05em;
@@ -212,7 +219,8 @@ h2 .l{color:var(--faint);font-weight:500;font-size:14px;letter-spacing:.06em}
   padding:7px 2px 5px;text-align:center}
 .pair{display:flex;align-items:center;justify-content:center;gap:2px}
 .cell .g{display:grid;place-items:center;width:44px;height:1.25em;
-  font-size:38px;line-height:1.25;color:var(--ink);transition:opacity .45s ease}
+  font-size:38px;line-height:1.25;color:var(--ink);transition:opacity .45s ease;
+  font-size-adjust:from-font}
 .cell .g.seal{font-family:"chongxi-seal",serif}
 .cell .g.tsao{font-family:"caoshu",serif}
 .cell .g.miss{color:var(--miss);font-family:"Songti TC","PMingLiU",serif;font-size:22px}
@@ -242,8 +250,9 @@ html:not(.tsao-ready) .g.tsao,html:not(.tsao-ready) .legend .tsao{opacity:.25}
   animation:spin .8s linear infinite}
 #fontpill.done{opacity:0;transform:translateY(8px);pointer-events:none}
 #fontpill.done .spin{animation:none;border-color:var(--accent)}
-#fontpill progress{width:90px;height:6px;appearance:none}
-#fontpill progress::-webkit-progress-bar{background:var(--track);border-radius:99px}
+#fontpill progress{width:90px;height:6px;appearance:none;border:none;
+  background:var(--track);border-radius:99px;overflow:hidden}
+#fontpill progress::-webkit-progress-bar{background:transparent}
 #fontpill progress::-webkit-progress-value{background:var(--accent);border-radius:99px}
 #fontpill progress::-moz-progress-bar{background:var(--accent);border-radius:99px}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -252,16 +261,21 @@ html:not(.tsao-ready) .g.tsao,html:not(.tsao-ready) .legend .tsao{opacity:.25}
     animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 @media (forced-colors:active){
-  #show-all .track{border:1px solid ButtonText}
-  #show-all[aria-checked="true"] .track{background:Highlight}
+  #show-all{border:1px solid ButtonText;forced-color-adjust:none;
+    background:Canvas}
+  #show-all::after{background:ButtonText}
+  #show-all:checked{background:Highlight}
+  #show-all:checked::after{background:HighlightText}
   #fontbar i{background:Highlight}
+  #fontpill .spin{forced-color-adjust:none;border-color:CanvasText;
+    border-top-color:Highlight}
 }
 @media (max-width:640px){
   header{padding:30px 12px 4px}
   h1{font-size:26px;letter-spacing:.16em}
   .sub{font-size:13px}
-  #show-all{font-size:14px;padding:8px 14px 8px 8px}
-  #show-all .count{display:block;text-align:left;margin-left:0}
+  #show-all-label{font-size:14px;padding:8px 14px 8px 8px}
+  #show-all-label .count{display:block;text-align:left;margin-left:0}
   main{padding:0 8px 60px}
   h2{font-size:15px;padding:6px 10px;margin:12px 0 6px}
   .grid{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}
@@ -403,9 +417,31 @@ js = """
       note=document.getElementById('mode-note'),
       BOTH=__BOTH__,ALL=__ALL__,SEAL_ONLY=__SEAL_ONLY__,TSAO_ONLY=__TSAO_ONLY__;
   function fmt(n){return n.toLocaleString('en-US');}
+  var onlyCells=[].slice.call(document.querySelectorAll('.cell.only'));
+  var applyGen=0;
+  function applyCells(showAll,gen){
+    var i=0;
+    function step(){
+      if(gen!==applyGen)return;
+      var end=Math.min(i+2500,onlyCells.length);
+      for(;i<end;i++){
+        if(showAll)onlyCells[i].removeAttribute('hidden');
+        else onlyCells[i].setAttribute('hidden','until-found');
+      }
+      if(i<onlyCells.length){
+        if(window.scheduler&&scheduler.yield)scheduler.yield().then(step);
+        else setTimeout(step,0);
+      }
+    }
+    step();
+  }
+  var current=null;
   function apply(showAll,updateUrl){
     document.body.classList.toggle('show-all',showAll);
-    btn.setAttribute('aria-checked',String(showAll));
+    btn.checked=showAll;
+    /* cells ship hidden=until-found, so initial off needs no DOM work */
+    if(current!==showAll&&!(current===null&&!showAll))applyCells(showAll,++applyGen);
+    current=showAll;
     showing.textContent=showAll
       ?fmt(ALL)+' characters · all'
       :fmt(BOTH)+' in both fonts';
@@ -429,12 +465,11 @@ js = """
   }
   var initial=new URLSearchParams(location.search).get('all')==='1';
   apply(initial,false);
-  btn.addEventListener('click',function(){
-    var next=btn.getAttribute('aria-checked')!=='true';
-    btn.setAttribute('aria-checked',String(next)); /* thumb moves at once */
-    var run=function(){apply(next,true);};
-    if(window.scheduler&&scheduler.yield){scheduler.yield().then(run);}
-    else{requestAnimationFrame(run);}
+  btn.addEventListener('change',function(){apply(btn.checked,true);});
+  /* Ctrl+F can find single-font characters while the switch is off
+     (hidden=until-found); a match turns the switch on to stay in sync. */
+  document.querySelector('main').addEventListener('beforematch',function(){
+    if(!btn.checked)apply(true,true);
   });
 
   /* ---- pager ---- */
@@ -467,7 +502,7 @@ html = f"""<!doctype html>
 @font-face{{font-family:"caoshu";src:url("caoshu.woff2") format("woff2");font-display:swap}}
 .cell.only,section[data-both="0"]{{display:block!important}}
 .g,.legend .seal,.legend .tsao{{opacity:1!important}}
-#show-all,#fontpill,#fontbar{{display:none!important}}
+#show-all-label,#fontpill,#fontbar{{display:none!important}}
 </style></noscript>
 </head>
 <body>
@@ -480,13 +515,13 @@ html = f"""<!doctype html>
   <p class="legend">left <span class="seal">篆</span> Chong Xi Small Seal ·
   right <span class="tsao">草</span> cursive · — = not in that font</p>
   <div class="controls">
-    <button id="show-all" type="button" role="switch" aria-checked="false"
-      aria-label="Show all characters, including those in only one font">
-      <span class="track" aria-hidden="true"><span class="thumb"></span></span>
+    <label id="show-all-label" for="show-all">
+      <input id="show-all" type="checkbox" switch role="switch"
+        aria-label="Show all characters, including those in only one font">
       <span>Show all characters
         <span class="count" id="showing" aria-live="polite">{len(both):,} in both fonts</span>
       </span>
-    </button>
+    </label>
   </div>
   <p class="readme"><a href="https://github.com/yindbdhwethdb/tsao" target="_blank" rel="noopener">Read the README →</a></p>
 </header>
@@ -536,7 +571,8 @@ https://sujmao.github.io/tsao/），在其頁面與資料基礎上加入篆體�
   無自訂搜尋，直接使用瀏覽器內建 Ctrl+F。**預設只顯示兩字型皆收的
   {len(both):,} 字**；頁首開關（Show all characters）開啟後顯示全部聯集
   {len(union):,} 字（含僅篆 {len(seal_only):,}、僅草 {len(tsao_only):,}），
-  分節計數隨之更新，狀態可分享（`?all=1`）。
+  分節計數隨之更新，狀態可分享（`?all=1`）。關閉時單字型字以
+  `hidden="until-found"` 隱藏，Ctrl+F 仍可找到並自動開啟開關。
 - 載入體驗（Modern Web Guidance 原則）：**不遮罩阻擋**——`<head>` 內即以
   高優先級 `fetch()` 並行下載兩字型（篆體原檔約 {seal_mb:.1f} MB + 草書 woff2
   約 {woff2_mb:.1f} MB，合計約 {seal_mb + woff2_mb:.1f} MB），頁面先以淡色

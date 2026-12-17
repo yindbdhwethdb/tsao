@@ -135,3 +135,9 @@
 - 深色模式（color-scheme／oklch）、黏性分節標題、focus-visible、
   prefers-reduced-motion、forced-colors；無 JS 時顯示全部字。
 - 依 Chrome Modern Web Guidance 原則（其 CLI 因執行風險檢查未在本機運行）。
+- Modern Web Guidance CLI 已運行（用戶批准，telemetry 關閉）：檢索
+  font-fallbacks／preload-priority／switch／defer-rendering／dark-mode／
+  progress／spinner／search-hidden-content／performance 指南並落實——
+  原生 `<input type=checkbox switch>`、`font-size-adjust:from-font`、
+  單字型字 `hidden="until-found"`（Ctrl+F 可找、命中自動開開關）、
+  首分節不用 content-visibility、progress 軌道樣式、forced-colors spinner。
